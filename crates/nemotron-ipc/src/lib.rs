@@ -8,4 +8,6 @@ pub mod transport;
 pub use client::{ClientConfig, IpcClient};
 pub use protocol::{ErrorCode, JsonRpcMessage, Notification, Request, Response};
 pub use server::{IpcServer, ServerConfig};
-pub use transport::{StdioTransport, TcpTransport, Transport, TransportType, UnixTransport};
+#[cfg(unix)]
+pub use transport::UnixTransport;
+pub use transport::{StdioTransport, TcpTransport, Transport, TransportType};

@@ -3,7 +3,9 @@
 use anyhow::{Context, Result};
 use async_trait::async_trait;
 use tokio::io::{AsyncReadExt, AsyncWriteExt, BufReader, BufWriter};
-use tokio::net::{TcpListener, TcpStream, UnixListener, UnixStream};
+use tokio::net::{TcpListener, TcpStream};
+#[cfg(unix)]
+use tokio::net::{UnixListener, UnixStream};
 
 /// Transport trait for different communication channels
 #[async_trait]
@@ -66,11 +68,13 @@ impl Transport for StdioTransport {
 }
 
 /// Unix domain socket transport
+#[cfg(unix)]
 pub struct UnixTransport {
     reader: BufReader<tokio::net::unix::OwnedReadHalf>,
     writer: BufWriter<tokio::net::unix::OwnedWriteHalf>,
 }
 
+#[cfg(unix)]
 impl UnixTransport {
     pub async fn connect(path: &str) -> Result<Self> {
         let stream = UnixStream::connect(path)
@@ -100,6 +104,7 @@ impl UnixTransport {
 }
 
 #[async_trait]
+#[cfg(unix)]
 impl Transport for UnixTransport {
     async fn send(&mut self, data: &[u8]) -> Result<()> {
         let len = (data.len() as u32).to_be_bytes();
@@ -220,7 +225,7 @@ impl TransportType {
                 let writer = BufWriter::new(stdout());
                 Ok(Box::new(StdioTransport { reader, writer }))
             }
-            TransportType::Unix(path) => Ok(Box::new(UnixTransport::connect(path).await?)),
+            TransportType::Unix(path) => Self::connect_unix(path).await,
             TransportType::Tcp(addr) => Ok(Box::new(TcpTransport::connect(addr).await?)),
         }
     }
@@ -232,14 +237,32 @@ impl TransportType {
     pub async fn accept(&self) -> Result<Box<dyn Transport>> {
         match self {
             TransportType::Stdio => self.connect().await,
-            TransportType::Unix(path) => {
-                let listener = UnixTransport::listen(path).await?;
-                Ok(Box::new(UnixTransport::accept(&listener).await?))
-            }
+            TransportType::Unix(path) => Self::accept_unix(path).await,
             TransportType::Tcp(addr) => {
                 let listener = TcpTransport::listen(addr).await?;
                 Ok(Box::new(TcpTransport::accept(&listener).await?))
             }
         }
+    }
+
+    #[cfg(unix)]
+    async fn connect_unix(path: &str) -> Result<Box<dyn Transport>> {
+        Ok(Box::new(UnixTransport::connect(path).await?))
+    }
+
+    #[cfg(not(unix))]
+    async fn connect_unix(_path: &str) -> Result<Box<dyn Transport>> {
+        anyhow::bail!("unix socket transport is not available on this platform")
+    }
+
+    #[cfg(unix)]
+    async fn accept_unix(path: &str) -> Result<Box<dyn Transport>> {
+        let listener = UnixTransport::listen(path).await?;
+        Ok(Box::new(UnixTransport::accept(&listener).await?))
+    }
+
+    #[cfg(not(unix))]
+    async fn accept_unix(_path: &str) -> Result<Box<dyn Transport>> {
+        anyhow::bail!("unix socket transport is not available on this platform")
     }
 }
