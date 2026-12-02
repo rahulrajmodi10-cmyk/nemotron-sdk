@@ -15,7 +15,6 @@ anyhow = { workspace = true }
 tracing = { workspace = true }
 reqwest = { workspace = true }
 bsdiff = { workspace = true }
-self_update = { workspace = true }
 ring = { workspace = true }
 ed25519-dalek = { workspace = true, features = ["pkcs8", "rand_core"] }
 sha2 = { workspace = true }
