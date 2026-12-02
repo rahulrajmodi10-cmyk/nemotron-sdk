@@ -69,7 +69,7 @@ fi
 INSTALL_DIR="${HOME}/.local/bin"
 CONFIG_DIR="${HOME}/.config/nemotron"
 DATA_DIR="${HOME}/.local/share/nemotron"
-RELEASE_BASE="${NEMOTRON_RELEASE_BASE:-https://github.com/nemotron-sdk/nemotron-sdk/releases}"
+RELEASE_BASE="${NEMOTRON_RELEASE_BASE:-https://github.com/rahulrajmodi10-cmyk/nemotron-sdk/releases}"
 
 # Parse arguments
 FORCE=false

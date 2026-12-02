@@ -16,7 +16,7 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 authors = ["Nemotron SDK Contributors"]
 description = "Cross-platform self-updating AI agent SDK"
-repository = "https://github.com/nemotron-sdk/nemotron-sdk"
+repository = "https://github.com/rahulrajmodi10-cmyk/nemotron-sdk"
 
 [workspace.dependencies]
 # Core
