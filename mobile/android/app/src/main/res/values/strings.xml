@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nemotron</string>
+    <string name="intro">JNI demo for the Nemotron agent. The LLM fields are optional: without them, the goal must be a single-step JSON command.</string>
+    <string name="endpoint_hint">LLM endpoint (optional, e.g. http://10.0.2.2:11434/v1)</string>
+    <string name="model_hint">Model (optional, e.g. nemotron)</string>
+    <string name="api_key_hint">API key (optional; stored in app prefs)</string>
+    <string name="goal_hint">Goal, e.g. {&quot;tool&quot;:&quot;shell&quot;,&quot;args&quot;:{&quot;command&quot;:&quot;echo&quot;,&quot;args&quot;:[&quot;hello&quot;]}}</string>
+    <string name="tool_hint">Tool name (e.g. shell)</string>
+    <string name="args_hint">Tool args JSON, e.g. {&quot;command&quot;:&quot;echo&quot;,&quot;args&quot;:[&quot;hi&quot;]}</string>
+    <string name="command_hint">Shell command for the platform process backend</string>
+    <string name="tap_hint">Tap coordinates: x,y</string>
+    <string name="sensor_hint">Sensor id 0-11 (0 = accelerometer)</string>
+</resources>

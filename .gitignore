@@ -1,0 +1,26 @@
+# Rust
+/target
+/release
+**/*.rs.bk
+
+# Local configuration and secrets
+server.toml
+*.local.toml
+keys/update_private.pem
+
+# Runtime data
+.nemotron/
+releases/
+*.db
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+mobile/android/app/src/main/jniLibs/**/*.so
+
+# OS/editor
+.DS_Store
+*.swp

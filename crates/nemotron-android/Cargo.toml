@@ -1,0 +1,22 @@
+[package]
+name = "nemotron-android"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+description = "Android/Termux integration with Shizuku"
+
+[lib]
+name = "nemotron_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+jni = { workspace = true }
+nemotron-core = { path = "../nemotron-core" }
+nemotron-platform = { path = "../nemotron-platform" }

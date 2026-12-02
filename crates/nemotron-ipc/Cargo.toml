@@ -1,0 +1,20 @@
+[package]
+name = "nemotron-ipc"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+description = "Cross-process communication for agent embedding"
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio-serde = { workspace = true }
+tokio-util = { workspace = true }
+uuid = { workspace = true }
+async-trait = { workspace = true }
+tracing = { workspace = true }
+nemotron-core = { path = "../nemotron-core" }

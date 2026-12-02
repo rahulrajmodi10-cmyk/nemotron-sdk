@@ -1,0 +1,49 @@
+# Nemotron SDK Default Configuration
+
+[agent]
+name = "nemotron-agent"
+system_prompt = "You are Nemotron, a helpful AI agent with access to tools for file operations, shell commands, planning, and memory."
+
+[memory]
+path = "~/.local/share/nemotron/memory"
+max_entries = 10000
+ttl_days = 30
+
+[planning]
+max_steps = 50
+max_retries = 3
+timeout_secs = 300
+
+[llm]
+# Configure for cloud LLM inference (optional)
+# endpoint = "https://api.nvidia.com/v1"
+# api_key = "your-api-key-here"
+# model = "nemotron-3-ultra"
+
+# For local inference via Ollama (optional)
+# endpoint = "http://localhost:11434/v1"
+# model = "nemotron3-ultra"
+
+[update]
+server_url = "https://updates.nemotron.dev"
+channel = "stable"  # stable, beta, nightly
+check_interval_hours = 6
+auto_install = false
+
+[ipc]
+# Server mode settings
+transport = "stdio"  # stdio, unix, tcp
+socket_path = "/tmp/nemotron.sock"
+tcp_addr = "127.0.0.1:8080"
+
+[android]
+# Android/Termux specific settings
+use_shizuku = true
+shizuku_timeout_secs = 30
+
+[server]
+# Informational defaults for deployments. The update server binary reads its
+# own server.toml (see server.toml.example), not this file.
+bind_addr = "0.0.0.0:8080"
+release_dir = "./releases"
+max_file_size_mb = 100

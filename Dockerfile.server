@@ -1,0 +1,33 @@
+# Nemotron Update Server Docker image
+FROM rust:1.88-slim AS builder
+
+WORKDIR /app
+
+# Copy workspace. SQLite is compiled in via sqlx's bundled libsqlite3.
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+
+# Build server
+RUN cargo build --release --bin nemotron-server
+
+# Runtime image
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/target/release/nemotron-server /usr/local/bin/nemotron-server
+
+# Create non-root user with a writable release directory.
+RUN useradd -m -s /bin/bash nemotron \
+    && install -d -o nemotron -g nemotron /home/nemotron/releases
+USER nemotron
+
+WORKDIR /home/nemotron
+
+# Mount a server.toml (private_key_file, public_key_file, admin_token) at
+# /home/nemotron/server.toml, or set NEMOTRON_ADMIN_TOKEN and the key paths.
+EXPOSE 8080
+
+ENTRYPOINT ["nemotron-server"]

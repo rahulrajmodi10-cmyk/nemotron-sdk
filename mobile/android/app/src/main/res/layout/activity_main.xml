@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"
+            android:text="@string/intro"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/endpointInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="url"
+            android:hint="@string/endpoint_hint"
+            android:inputType="textUri"
+            android:maxLines="1" />
+
+        <EditText
+            android:id="@+id/modelInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/model_hint"
+            android:inputType="text"
+            android:maxLines="1" />
+
+        <EditText
+            android:id="@+id/apiKeyInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="password"
+            android:hint="@string/api_key_hint"
+            android:inputType="textPassword"
+            android:maxLines="1" />
+
+        <Button
+            android:id="@+id/initializeButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Initialize agent" />
+
+        <Button
+            android:id="@+id/toolsButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="List tools" />
+
+        <EditText
+            android:id="@+id/goalInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:hint="@string/goal_hint"
+            android:inputType="textMultiLine"
+            android:minLines="3" />
+
+        <Button
+            android:id="@+id/runButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Run goal" />
+
+        <EditText
+            android:id="@+id/toolInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/tool_hint"
+            android:inputType="text"
+            android:maxLines="1" />
+
+        <EditText
+            android:id="@+id/argsInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:hint="@string/args_hint"
+            android:inputType="textMultiLine"
+            android:minLines="2" />
+
+        <Button
+            android:id="@+id/stepButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Execute single tool" />
+
+        <EditText
+            android:id="@+id/commandInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/command_hint"
+            android:inputType="text"
+            android:maxLines="2" />
+
+        <Button
+            android:id="@+id/execButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Platform exec" />
+
+        <Button
+            android:id="@+id/uiDumpButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Dump UI hierarchy" />
+
+        <Button
+            android:id="@+id/screenSizeButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Screen size" />
+
+        <EditText
+            android:id="@+id/tapInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/tap_hint"
+            android:inputType="text"
+            android:maxLines="1" />
+
+        <Button
+            android:id="@+id/tapButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tap" />
+
+        <Button
+            android:id="@+id/screenshotButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Screenshot to app storage" />
+
+        <EditText
+            android:id="@+id/sensorInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/sensor_hint"
+            android:inputType="number"
+            android:maxLines="1" />
+
+        <Button
+            android:id="@+id/startSensorButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Start sensor" />
+
+        <Button
+            android:id="@+id/readSensorButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Read sensor" />
+
+        <Button
+            android:id="@+id/clearButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Clear output" />
+
+        <TextView
+            android:id="@+id/outputText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</ScrollView>
